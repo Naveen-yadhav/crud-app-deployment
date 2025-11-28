@@ -12,7 +12,7 @@ services:
       - app-network
 
   backend:
-    image: "${DOCKERHUB_USERNAME}/crud-mean-app:backend-latest"
+    image: "${DOCKERHUB_USERNAME}/crud-task-app:backend-latest"
     restart: unless-stopped
     depends_on:
       - mongo
@@ -23,7 +23,7 @@ services:
       - app-network
 
   frontend:
-    image: "${DOCKERHUB_USERNAME}/crud-mean-app:frontend-latest"
+    image: "${DOCKERHUB_USERNAME}/crud-task-app:frontend-latest"
     restart: unless-stopped
     ports:
       - "80:80"

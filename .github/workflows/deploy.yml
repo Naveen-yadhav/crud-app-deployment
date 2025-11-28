@@ -1,4 +1,4 @@
-name: Build and Deploy MEAN App
+name: Build and Deploy task App
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - master
 
 env:
-  DOCKERHUB_REPO: crud-mean-app
+  DOCKERHUB_REPO: crud-task-app
 
 jobs:
   build-and-push:
@@ -21,29 +21,29 @@ jobs:
 
       - name: Build Backend Image
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/crud-mean-app:backend-latest -f Dockerfile.backend .
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/crud-mean-app:backend-latest
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/crud-task-app:backend-latest -f Dockerfile.backend .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/crud-task-app:backend-latest
 
       - name: Build Frontend Image
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/crud-mean-app:frontend-latest -f Dockerfile.frontend .
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/crud-mean-app:frontend-latest
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/crud-task-app:frontend-latest -f Dockerfile.frontend .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/crud-task-app:frontend-latest
 
       - name: SSH & Deploy on EC2
         uses: appleboy/ssh-action@v0.1.6
         with:
-          host: ${{ secrets.EC2_HOST }}
+          host: ${{ secrets.EC2_IP }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.SSH_KEY }}
           script: |
-            cd CRUD-dd-task-MEAN-app
+            cd CRUD-dd-task-task-app
             git pull
 
             # Pull images using passed variables
-            sudo DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }} DOCKERHUB_REPO=crud-mean-app docker compose pull
+            sudo DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }} DOCKERHUB_REPO=crud-task-app docker compose pull
 
             # Recreate and start the containers
-            sudo DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }} DOCKERHUB_REPO=crud-mean-app docker compose up -d --force-recreate
+            sudo DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }} DOCKERHUB_REPO=crud-task-app docker compose up -d --force-recreate
         
             export DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }}
-            export DOCKERHUB_REPO=crud-mean-app
+            export DOCKERHUB_REPO=crud-task-app

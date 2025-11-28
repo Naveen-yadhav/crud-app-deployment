@@ -1,0 +1,19 @@
+# Dockerfile.backend
+
+FROM node:18-alpine
+
+WORKDIR /usr/src/app
+
+# Copy package.json first
+COPY backend/package*.json ./
+
+# Install dependencies (production only)
+RUN npm install --production
+
+# Copy full backend source
+COPY backend/ ./
+
+# Expose backend port
+EXPOSE 8080
+
+CMD ["node", "server.js"]
